@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Professional Finance Theme - Wall Street meets Crypto */
+  --color-bg: hsl(220, 30%, 8%);
+  --color-fg: hsl(0, 0%, 95%);
+  --color-accent: hsl(51, 100%, 50%); /* Gold #ffd700 */
+  --color-primary: hsl(220, 30%, 15%);
+  --color-secondary: hsl(220, 20%, 20%);
+  --color-surface: hsl(220, 25%, 12%);
+  --color-success: hsl(130, 60%, 50%);
+  --color-warning: hsl(30, 70%, 50%);
+  --color-danger: hsl(0, 70%, 50%);
+  --color-text-primary: hsl(0, 0%, 95%);
+  --color-text-secondary: hsl(0, 0%, 70%);
+}
+
+[data-theme="celo"] {
+  --color-bg: hsl(0, 0%, 0%);
+  --color-fg: hsl(0, 0%, 100%);
+  --color-accent: hsl(48, 96%, 67%);
+  --color-primary: hsl(0, 0%, 10%);
+  --color-secondary: hsl(0, 0%, 15%);
+  --color-surface: hsl(0, 0%, 5%);
+  --color-success: hsl(130, 60%, 50%);
+  --color-warning: hsl(30, 70%, 50%);
+  --color-danger: hsl(0, 70%, 50%);
+  --color-text-primary: hsl(0, 0%, 100%);
+  --color-text-secondary: hsl(0, 0%, 80%);
+}
+
+@layer base {
+  * {
+    @apply border-gray-700;
+  }
+  
+  body {
+    @apply bg-bg text-text-primary font-sans antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-surface/80 backdrop-blur-sm border border-gray-700/50 rounded-lg shadow-card;
+  }
+
+  .metric-card {
+    @apply glass-card p-4 hover:bg-surface/90 transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-accent text-black px-6 py-3 rounded-lg font-semibold hover:bg-accent/90 transition-all duration-200 shadow-lg hover:shadow-xl;
+  }
+
+  .btn-secondary {
+    @apply bg-surface border border-gray-600 text-text-primary px-6 py-3 rounded-lg font-medium hover:bg-primary transition-all duration-200;
+  }
+
+  .btn-outline {
+    @apply border border-accent text-accent px-6 py-3 rounded-lg font-medium hover:bg-accent hover:text-black transition-all duration-200;
+  }
+
+  .input-field {
+    @apply bg-surface border border-gray-600 rounded-lg px-4 py-3 text-text-primary placeholder-text-secondary focus:border-accent focus:outline-none transition-colors duration-200;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-2 px-4 py-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface transition-all duration-200;
+  }
+
+  .nav-item.active {
+    @apply text-accent bg-surface/50;
+  }
+
+  .price-positive {
+    @apply text-success;
+  }
+
+  .price-negative {
+    @apply text-danger;
+  }
+
+  .sentiment-positive {
+    @apply bg-success/20 text-success border-success/30;
+  }
+
+  .sentiment-negative {
+    @apply bg-danger/20 text-danger border-danger/30;
+  }
+
+  .sentiment-neutral {
+    @apply bg-warning/20 text-warning border-warning/30;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent to-yellow-400 bg-clip-text text-transparent;
+  }
+
+  .border-gradient {
+    background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+                linear-gradient(45deg, var(--color-accent), transparent) border-box;
+    border: 1px solid transparent;
+  }
+}
